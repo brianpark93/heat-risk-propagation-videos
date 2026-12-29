@@ -14,7 +14,8 @@
 | 6 | [티턴 댐 붕괴 (미국, 1976)](#v6) | [mp4](ko/06_teton.mp4) · [gif](ko/06_teton.gif) | [mp4](en/06_teton.mp4) · [gif](en/06_teton.gif) |
 | 7 | [세인트프랜시스 댐 붕괴 (미국, 1928)](#v7) | [mp4](ko/07_stfrancis.mp4) · [gif](ko/07_stfrancis.gif) | [mp4](en/07_stfrancis.mp4) · [gif](en/07_stfrancis.gif) |
 | 8 | [17개 사고, 35개 도달 시각](#v8) | [mp4](ko/08_transfer.mp4) · [gif](ko/08_transfer.gif) | [mp4](en/08_transfer.mp4) · [gif](en/08_transfer.gif) |
-| 9 | [격자에서 앞머리 모양 (방법 점검)](#v9) | [mp4](ko/02_lattice.mp4) · [gif](ko/02_lattice.gif) | [mp4](en/02_lattice.mp4) · [gif](en/02_lattice.gif) |
+| 9 | [강남역 시설망 시연](#v9) | [mp4](ko/09_gangnam.mp4) · [gif](ko/09_gangnam.gif) | [mp4](en/09_gangnam.mp4) · [gif](en/09_gangnam.gif) |
+| 10 | [격자에서 앞머리 모양 (방법 점검)](#v10) | [mp4](ko/02_lattice.mp4) · [gif](ko/02_lattice.gif) | [mp4](en/02_lattice.mp4) · [gif](en/02_lattice.gif) |
 
 <a id="v1"></a>
 ## 1. 한눈에 보는 원리
@@ -73,7 +74,14 @@
 [![17개 사고, 35개 도달 시각](ko/08_transfer.gif)](ko/08_transfer.mp4)
 
 <a id="v9"></a>
-## 9. 격자에서 앞머리 모양 (방법 점검)
+## 9. 강남역 시설망 시연
+
+시설 224개, 물 연결 264개에 적용한 모습입니다. **검증이 아니라 시연**입니다. 색은 모형의 계산값이며, 그 건물이나 역이 실제로 피해를 입었다는 기록이 아닙니다. 끝까지 색이 안 변하는 도로는 시설망에서 하수관과 연결되어 있지 않은 곳입니다.
+
+[![강남역 시설망 시연](ko/09_gangnam.gif)](ko/09_gangnam.mp4)
+
+<a id="v10"></a>
+## 10. 격자에서 앞머리 모양 (방법 점검)
 
 격자로 계산하면 방향에 따라 속도가 달라집니다. 이 논문의 식은 대각선에서 최대 약 1.3배 빠르고, 최단경로 방식은 약 0.7배로 느립니다. 실제 값(점선 원)은 둘 사이에 있습니다.
 
@@ -84,4 +92,4 @@
 - 오송 사고 시각: 국무조정실 감찰 결과(2023-07-28). 미호강 수위: WAMIS 3011665
 - 위성사진: Contains modified Copernicus Sentinel data 2023 (10번 파일), Esri World Imagery (03, 04번 파일)
 - 지형: Copernicus GLO-30 (오송), AWS Terrain Tiles (티턴, 세인트프랜시스)
-- 도로·철도: © OpenStreetMap contributors
+- 도로·철도·건물: © OpenStreetMap contributors
