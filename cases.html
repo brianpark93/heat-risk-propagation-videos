@@ -21,6 +21,13 @@ a{color:var(--acc)}
 .c video{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
 .c figcaption{font-size:.90rem;line-height:1.55;padding:8px 2px 0}
 footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;font-size:.88rem;color:var(--mut)}
+
+figcaption .nul{display:block;margin-top:.35em;padding-top:.35em;border-top:1px solid #e3e3e3;font-size:.92em}
+figcaption .gd{color:#1a6b2f;font-weight:700}
+figcaption .tie{color:#8a8a8a;font-weight:700}
+figcaption .bd{color:#a4201d;font-weight:700}
+.nullbox{border:1px solid #d8c48a;background:#fdf8ec;padding:1.05em 1.25em;margin:1.6em 0;line-height:1.65}
+.nullbox b{color:#7a5a12}
 </style></head><body><main>
 <p class="m"><a href="analysis.html">← 분석 검토로</a></p>
 <h1>스물여덟 개 동네 — 미분형이 건물을 하나씩 넘긴다</h1>
@@ -39,6 +46,27 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 28개 구역 공통으로 λ = 8 m을 쓰는 블라인드 성적도 각 영상 밑에 같이 적었습니다.
 그 차이가 이 방법의 한계입니다: 건물이 붙어 있는 동네에서는 법칙이 그대로 맞고,
 성긴 교외에서는 실제 불이 이 연결망에 없는 길(먼 불똥, 집 사이 초목)로 건넜습니다.</p>
+<div class="nullbox">
+<b>※ 2027-01-01 추가 — 아래 CSI 숫자들을 그대로 믿으면 안 됩니다.</b><br>
+CSI는 <b>태운 건물 개수가 많아질수록 저절로 올라갑니다</b>. 그래서 "CSI 0.99"가 잘 맞혔다는 뜻이 아닙니다.
+공정한 비교 상대는 <b>같은 개수를 태우는 귀무모델</b> — 발화점에서 가까운 순으로 같은 수를 태우거나,
+그냥 같은 수를 무작위로 고르는 더미입니다. 이걸 23개 구역에 대해 재봤더니:
+<ul>
+<li>귀무모델을 이긴 구역 <b>14 / 23</b>, 중앙값 <b>+0.007</b> — 동전 던지기입니다.</li>
+<li><b>4개 구역은 귀무모델보다 못합니다</b> (Greenville #132 −0.111, Palisades #88 −0.063, Los Angeles #28 −0.048, Sierra Madre −0.036).</li>
+<li>Los Angeles #1의 CSI 0.99는 귀무모델이 0.99를 냅니다. Paradise는 0.801 대 0.801로 <b>완전히 동점</b>입니다.</li>
+<li>진짜 차이가 나는 곳은 셋뿐입니다: Los Angeles #10 <b>+0.203</b>, Los Angeles #5 <b>+0.157</b>, Palisades #6 <b>+0.118</b> — 모두 <b>불이 중간에 멈춘</b> 구역입니다.</li>
+</ul>
+이유는 산수입니다. 동네의 88 %가 타버리면 적당한 개수의 아무 집합이나 0.8을 받습니다. <b>맞힐 것이 남아있지 않습니다.</b>
+거의 안 탄 구역도 마찬가지입니다. 모델이 변별력을 갖는 건 <b>결과가 미리 정해져 있지 않은 구역</b>뿐인데,
+이 산불 구역들은 대부분 불이 동네를 통째로 가져간 포화 상태입니다.
+<br><br>
+<b>그래서 이 28개 영상은 검증이 아니라 적용 범위 시연입니다.</b> 실제 건물 외곽선 위에서 법칙이 도시 규모로 돈다는 것은 보여주지만,
+어디가 탈지를 맞힌다는 것은 보여주지 못합니다. 검증을 지고 있는 것은 이토이가와 한 건이고
+(같은 개수 귀무모델 대비 <b>+0.118</b>, 무작위 대비 약 8σ, 게다가 착화 <b>시각</b> 27개가 중앙값 배수 0.97),
+자세한 것은 <a href="analysis.html#s000">분석 검토 000절</a>에 있습니다.
+</div>
+
 </div>
 
 <h2>Caldor 2021 <span class="m" style="font-weight:400">· 7개 구역</span></h2><div class="g"><figure class="c">
@@ -48,6 +76,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 367동 · 평균 접촉 이웃 0.48 · 실제 외곽선 70 %</span><br>
 기록 <b>0 %</b> · 모델 <b>2 %</b> · CSI <b>0.00</b><br>
 <span class="m">λ = 2 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.00</span>
+<span class="nul"><span class="tie">귀무 대비 — 미측정</span> <span class="m">(실제 소실 0동, 비교 불가)</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/meyers_471.jpg">
 <source src="analysis/cases/meyers_471.mp4" type="video/mp4"></video>
@@ -55,6 +84,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 286동 · 평균 접촉 이웃 0.67 · 실제 외곽선 77 %</span><br>
 기록 <b>0 %</b> · 모델 <b>5 %</b> · CSI <b>0.00</b><br>
 <span class="m">λ = 2 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.00</span>
+<span class="nul"><span class="tie">귀무 대비 — 미측정</span> <span class="m">(실제 소실 0동, 비교 불가)</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/caldor_399.jpg">
 <source src="analysis/cases/caldor_399.mp4" type="video/mp4"></video>
@@ -62,6 +92,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 229동 · 평균 접촉 이웃 0.36 · 실제 외곽선 17 %</span><br>
 기록 <b>0 %</b> · 모델 <b>1 %</b> · CSI <b>0.00</b><br>
 <span class="m">λ = 2 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.00</span>
+<span class="nul"><span class="tie">귀무 대비 — 미측정</span> <span class="m">(실제 소실 0동, 비교 불가)</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/meyers_416.jpg">
 <source src="analysis/cases/meyers_416.mp4" type="video/mp4"></video>
@@ -69,6 +100,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 210동 · 평균 접촉 이웃 0.70 · 실제 외곽선 84 %</span><br>
 기록 <b>1 %</b> · 모델 <b>1 %</b> · CSI <b>0.00</b><br>
 <span class="m">λ = 2 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.00</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">표본 과소</span> <span class="m">(실제 소실 1동뿐 — 수치 의미 없음)</span><br><span class="m">모델 0.000 · 귀무(근접) 0.000 · 귀무(무작위) 0.007 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/meyers_415.jpg">
 <source src="analysis/cases/meyers_415.mp4" type="video/mp4"></video>
@@ -76,6 +108,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 197동 · 평균 접촉 이웃 0.73 · 실제 외곽선 77 %</span><br>
 기록 <b>0 %</b> · 모델 <b>0 %</b> · CSI <b>0.00</b><br>
 <span class="m">λ = 2 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.00</span>
+<span class="nul"><span class="tie">귀무 대비 — 미측정</span> <span class="m">(실제 소실 0동, 비교 불가)</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/grizzly_flats.jpg">
 <source src="analysis/cases/grizzly_flats.mp4" type="video/mp4"></video>
@@ -83,6 +116,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 134동 · 평균 접촉 이웃 0.57 · 실제 외곽선 10 %</span><br>
 기록 <b>93 %</b> · 모델 <b>92 %</b> <span class="m">(12 h 최종 95 %)</span> · CSI <b>0.87</b><br>
 <span class="m">λ = 36 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.04</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">+0.016 차이 없음</span><br><span class="m">모델 0.899 · 귀무(근접) 0.883 · 귀무(무작위) 0.889 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/grizzly_flats_2.jpg">
 <source src="analysis/cases/grizzly_flats_2.mp4" type="video/mp4"></video>
@@ -90,6 +124,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 122동 · 평균 접촉 이웃 0.66 · 실제 외곽선 31 %</span><br>
 기록 <b>10 %</b> · 모델 <b>4 %</b> · CSI <b>0.00</b><br>
 <span class="m">λ = 11 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.00</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">표본 과소</span> <span class="m">(실제 소실 11동뿐 — 수치 의미 없음)</span><br><span class="m">모델 0.000 · 귀무(근접) 0.000 · 귀무(무작위) 0.032 — 씨앗 제외 기준</span></span>
 </figcaption></figure></div><h2>Camp 2018 <span class="m" style="font-weight:400">· 2개 구역</span></h2><div class="g"><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/paradise.jpg">
 <source src="analysis/cases/paradise.mp4" type="video/mp4"></video>
@@ -97,6 +132,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 16,784동 · 평균 접촉 이웃 0.73 · 실제 외곽선 25 %</span><br>
 기록 <b>88 %</b> · 모델 <b>90 %</b> · CSI <b>0.80</b><br>
 <span class="m">λ = 36 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.02</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">+0.000 차이 없음</span><br><span class="m">모델 0.801 · 귀무(근접) 0.801 · 귀무(무작위) 0.796 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/magalia.jpg">
 <source src="analysis/cases/magalia.mp4" type="video/mp4"></video>
@@ -104,6 +140,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 2,693동 · 평균 접촉 이웃 0.76 · 실제 외곽선 23 %</span><br>
 기록 <b>81 %</b> · 모델 <b>79 %</b> · CSI <b>0.64</b><br>
 <span class="m">λ = 15 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.09</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">+0.007 차이 없음</span><br><span class="m">모델 0.641 · 귀무(근접) 0.634 · 귀무(무작위) 0.670 — 씨앗 제외 기준</span></span>
 </figcaption></figure></div><h2>Creek 2020 <span class="m" style="font-weight:400">· 3개 구역</span></h2><div class="g"><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/shaver_lake.jpg">
 <source src="analysis/cases/shaver_lake.mp4" type="video/mp4"></video>
@@ -111,6 +148,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 185동 · 평균 접촉 이웃 0.28 · 실제 외곽선 77 %</span><br>
 기록 <b>0 %</b> · 모델 <b>1 %</b> · CSI <b>0.00</b><br>
 <span class="m">λ = 2 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.00</span>
+<span class="nul"><span class="tie">귀무 대비 — 미측정</span> <span class="m">(실제 소실 0동, 비교 불가)</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/big_creek.jpg">
 <source src="analysis/cases/big_creek.mp4" type="video/mp4"></video>
@@ -118,6 +156,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 169동 · 평균 접촉 이웃 0.76 · 실제 외곽선 53 %</span><br>
 기록 <b>33 %</b> · 모델 <b>39 %</b> · CSI <b>0.25</b><br>
 <span class="m">λ = 6 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.27</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="gd">+0.080</span><br><span class="m">모델 0.250 · 귀무(근접) 0.170 · 귀무(무작위) 0.216 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/shaver_lake_18.jpg">
 <source src="analysis/cases/shaver_lake_18.mp4" type="video/mp4"></video>
@@ -125,6 +164,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 124동 · 평균 접촉 이웃 0.56 · 실제 외곽선 48 %</span><br>
 기록 <b>3 %</b> · 모델 <b>2 %</b> · CSI <b>0.25</b><br>
 <span class="m">λ = 2 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.05</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">표본 과소</span> <span class="m">(실제 소실 3동뿐 — 수치 의미 없음)</span><br><span class="m">모델 0.250 · 귀무(근접) 0.000 · 귀무(무작위) 0.016 — 씨앗 제외 기준</span></span>
 </figcaption></figure></div><h2>Dixie 2021 <span class="m" style="font-weight:400">· 2개 구역</span></h2><div class="g"><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/greenville.jpg">
 <source src="analysis/cases/greenville.mp4" type="video/mp4"></video>
@@ -132,6 +172,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 339동 · 평균 접촉 이웃 0.96 · 실제 외곽선 79 %</span><br>
 기록 <b>94 %</b> · 모델 <b>93 %</b> · CSI <b>0.92</b><br>
 <span class="m">λ = 15 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.59</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">+0.036 차이 없음</span><br><span class="m">모델 0.913 · 귀무(근접) 0.876 · 귀무(무작위) 0.883 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/greenville_132.jpg">
 <source src="analysis/cases/greenville_132.mp4" type="video/mp4"></video>
@@ -139,6 +180,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 216동 · 평균 접촉 이웃 1.40 · 실제 외곽선 74 %</span><br>
 기록 <b>63 %</b> · 모델 <b>62 %</b> · CSI <b>0.29</b><br>
 <span class="m">λ = 6 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.31</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="bd">-0.111 귀무보다 못함</span><br><span class="m">모델 0.293 · 귀무(근접) 0.404 · 귀무(무작위) 0.459 — 씨앗 제외 기준</span></span>
 </figcaption></figure></div><h2>Eaton 2025 <span class="m" style="font-weight:400">· 4개 구역</span></h2><div class="g"><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/altadena.jpg">
 <source src="analysis/cases/altadena.mp4" type="video/mp4"></video>
@@ -146,6 +188,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 16,270동 · 평균 접촉 이웃 1.80 · 실제 외곽선 76 %</span><br>
 기록 <b>58 %</b> · 모델 <b>67 %</b> · CSI <b>0.53</b><br>
 <span class="m">λ = 11 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.16</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">+0.025 차이 없음</span><br><span class="m">모델 0.528 · 귀무(근접) 0.502 · 귀무(무작위) 0.449 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/sierra_madre.jpg">
 <source src="analysis/cases/sierra_madre.mp4" type="video/mp4"></video>
@@ -153,6 +196,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 634동 · 평균 접촉 이웃 0.96 · 실제 외곽선 83 %</span><br>
 기록 <b>2 %</b> · 모델 <b>7 %</b> · CSI <b>0.00</b><br>
 <span class="m">λ = 2 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.00</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">표본 과소</span> <span class="m">(실제 소실 14동뿐 — 수치 의미 없음)</span><br><span class="m">모델 0.000 · 귀무(근접) 0.036 · 귀무(무작위) 0.017 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/sierra_madre_2.jpg">
 <source src="analysis/cases/sierra_madre_2.mp4" type="video/mp4"></video>
@@ -160,6 +204,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 600동 · 평균 접촉 이웃 1.25 · 실제 외곽선 88 %</span><br>
 기록 <b>14 %</b> · 모델 <b>6 %</b> · CSI <b>0.05</b><br>
 <span class="m">λ = 4 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.14</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">+0.000 차이 없음</span><br><span class="m">모델 0.055 · 귀무(근접) 0.055 · 귀무(무작위) 0.045 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/eaton_9.jpg">
 <source src="analysis/cases/eaton_9.mp4" type="video/mp4"></video>
@@ -167,6 +212,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 155동 · 평균 접촉 이웃 0.26 · 실제 외곽선 85 %</span><br>
 기록 <b>4 %</b> · 모델 <b>1 %</b> · CSI <b>0.00</b><br>
 <span class="m">λ = 6 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.09</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">표본 과소</span> <span class="m">(실제 소실 6동뿐 — 수치 의미 없음)</span><br><span class="m">모델 0.000 · 귀무(근접) 0.000 · 귀무(무작위) 0.015 — 씨앗 제외 기준</span></span>
 </figcaption></figure></div><h2>Glass 2020 <span class="m" style="font-weight:400">· 2개 구역</span></h2><div class="g"><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/deer_park.jpg">
 <source src="analysis/cases/deer_park.mp4" type="video/mp4"></video>
@@ -174,6 +220,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 415동 · 평균 접촉 이웃 0.71 · 실제 외곽선 67 %</span><br>
 기록 <b>34 %</b> · 모델 <b>36 %</b> · CSI <b>0.30</b><br>
 <span class="m">λ = 15 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.13</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="gd">+0.072</span><br><span class="m">모델 0.299 · 귀무(근접) 0.227 · 귀무(무작위) 0.209 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/glass_57.jpg">
 <source src="analysis/cases/glass_57.mp4" type="video/mp4"></video>
@@ -181,6 +228,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 224동 · 평균 접촉 이웃 1.22 · 실제 외곽선 37 %</span><br>
 기록 <b>99 %</b> · 모델 <b>96 %</b> <span class="m">(12 h 최종 98 %)</span> · CSI <b>0.97</b><br>
 <span class="m">λ = 36 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.93</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">+0.019 차이 없음</span><br><span class="m">모델 0.985 · 귀무(근접) 0.966 · 귀무(무작위) 0.985 — 씨앗 제외 기준</span></span>
 </figcaption></figure></div><h2>LNU 2020 <span class="m" style="font-weight:400">· 1개 구역</span></h2><div class="g"><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/lnu_421.jpg">
 <source src="analysis/cases/lnu_421.mp4" type="video/mp4"></video>
@@ -188,6 +236,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 158동 · 평균 접촉 이웃 0.46 · 실제 외곽선 88 %</span><br>
 기록 <b>25 %</b> · 모델 <b>30 %</b> · CSI <b>0.13</b><br>
 <span class="m">λ = 4 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.22</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">+0.000 차이 없음</span><br><span class="m">모델 0.133 · 귀무(근접) 0.133 · 귀무(무작위) 0.155 — 씨앗 제외 기준</span></span>
 </figcaption></figure></div><h2>Palisades 2025 <span class="m" style="font-weight:400">· 7개 구역</span></h2><div class="g"><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/los_angeles_10.jpg">
 <source src="analysis/cases/los_angeles_10.mp4" type="video/mp4"></video>
@@ -195,6 +244,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 6,919동 · 평균 접촉 이웃 1.52 · 실제 외곽선 70 %</span><br>
 기록 <b>69 %</b> · 모델 <b>68 %</b> · CSI <b>0.64</b><br>
 <span class="m">λ = 11 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.12</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="gd">+0.203</span><br><span class="m">모델 0.644 · 귀무(근접) 0.441 · 귀무(무작위) 0.521 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/los_angeles_5.jpg">
 <source src="analysis/cases/los_angeles_5.mp4" type="video/mp4"></video>
@@ -202,6 +252,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 1,031동 · 평균 접촉 이웃 1.18 · 실제 외곽선 93 %</span><br>
 기록 <b>47 %</b> · 모델 <b>53 %</b> · CSI <b>0.37</b><br>
 <span class="m">λ = 8 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.37</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="gd">+0.157</span><br><span class="m">모델 0.373 · 귀무(근접) 0.216 · 귀무(무작위) 0.334 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/los_angeles_28.jpg">
 <source src="analysis/cases/los_angeles_28.mp4" type="video/mp4"></video>
@@ -209,6 +260,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 941동 · 평균 접촉 이웃 1.08 · 실제 외곽선 53 %</span><br>
 기록 <b>21 %</b> · 모델 <b>20 %</b> · CSI <b>0.18</b><br>
 <span class="m">λ = 8 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.18</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">-0.048 차이 없음</span><br><span class="m">모델 0.181 · 귀무(근접) 0.229 · 귀무(무작위) 0.116 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/palisades_6.jpg">
 <source src="analysis/cases/palisades_6.mp4" type="video/mp4"></video>
@@ -216,6 +268,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 373동 · 평균 접촉 이웃 0.99 · 실제 외곽선 86 %</span><br>
 기록 <b>54 %</b> · 모델 <b>62 %</b> · CSI <b>0.46</b><br>
 <span class="m">λ = 15 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.04</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="gd">+0.118</span><br><span class="m">모델 0.460 · 귀무(근접) 0.341 · 귀무(무작위) 0.406 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/los_angeles_1.jpg">
 <source src="analysis/cases/los_angeles_1.mp4" type="video/mp4"></video>
@@ -223,6 +276,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 318동 · 평균 접촉 이웃 2.87 · 실제 외곽선 95 %</span><br>
 기록 <b>99 %</b> · 모델 <b>99 %</b> · CSI <b>0.99</b><br>
 <span class="m">λ = 2 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.99</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">+0.007 차이 없음</span><br><span class="m">모델 0.993 · 귀무(근접) 0.986 · 귀무(무작위) 0.986 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/los_angeles_13.jpg">
 <source src="analysis/cases/los_angeles_13.mp4" type="video/mp4"></video>
@@ -230,6 +284,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 261동 · 평균 접촉 이웃 0.30 · 실제 외곽선 84 %</span><br>
 기록 <b>65 %</b> · 모델 <b>53 %</b> <span class="m">(12 h 최종 54 %)</span> · CSI <b>0.47</b><br>
 <span class="m">λ = 11 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.32</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="tie">+0.024 차이 없음</span><br><span class="m">모델 0.486 · 귀무(근접) 0.463 · 귀무(무작위) 0.417 — 씨앗 제외 기준</span></span>
 </figcaption></figure><figure class="c">
 <video controls preload="none" playsinline poster="analysis/cases/palisades_88.jpg">
 <source src="analysis/cases/palisades_88.mp4" type="video/mp4"></video>
@@ -237,6 +292,7 @@ Microsoft Global ML Buildings의 <b>실제 건물 외곽선</b>을 좌표로 맞
 <span class="m">조사 121동 · 평균 접촉 이웃 0.20 · 실제 외곽선 88 %</span><br>
 기록 <b>65 %</b> · 모델 <b>72 %</b> · CSI <b>0.45</b><br>
 <span class="m">λ = 20 m (이 구역 소실률에 맞춘 값) · 공통 λ = 8 m 블라인드 CSI 0.13</span>
+<span class="nul">같은 개수 귀무모델 대비 <span class="bd">-0.063 귀무보다 못함</span><br><span class="m">모델 0.454 · 귀무(근접) 0.516 · 귀무(무작위) 0.521 — 씨앗 제외 기준</span></span>
 </figcaption></figure></div>
 
 <footer>
