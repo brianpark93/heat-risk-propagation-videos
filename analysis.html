@@ -34,6 +34,7 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;font-si
 .tag{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-left:6px;vertical-align:middle}
 .tag.new{border-color:var(--ok);color:var(--ok)}
 .tag.q{border-color:var(--warn);color:var(--warn)}
+video.bigvid{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:#fff;margin:18px 0 6px}
 </style></head><body><main>
 
 <p class="m"><a href="./">← 영상 모음으로</a></p>
@@ -51,6 +52,7 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;font-si
 
 <nav><b class="m">차례</b><ol>
 <li><a href="cases.html"><b>스물여덟 개 동네 영상 — 건물 하나씩 번진다</b></a> <span class="tag new">새로</span></li>
+<li><a href="#s000"><b>모델이 진짜 맞는가 — 같은 개수를 태우는 귀무모델과 겨뤄봤다</b></a> <span class="tag new">31일</span></li>
 <li><a href="#s00">밤새 한 일 — 스물여덟 개 동네, 그리고 이 방법이 못 하는 일</a> <span class="tag new">새로</span></li>
 <li><a href="#s0">이토이가와 시가지 대화재 (불) · 소방활동까지</a></li>
 <li><a href="#s1">사건 — 지도 위의 다섯 갈래 · 영상</a></li>
@@ -62,6 +64,83 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;font-si
 <li><a href="#s7">결정해야 할 것</a></li>
 </ol></nav>
 
+
+
+<section id="s000">
+<h2>000. 모델이 진짜 맞는가 — 같은 개수를 태우는 귀무모델과 겨뤄봤다<span class="tag new">12-31</span></h2>
+
+<p>요청하신 "실제랑 맞아보이는지 바로 보이는 자료"를 만들다가, <b>제가 그동안 CSI를 잘못 보고해 왔다는
+걸 발견했습니다.</b> 먼저 영상부터 보시고, 그 다음에 정정을 적겠습니다.</p>
+
+<h3>영상 — 왼쪽이 모델, 오른쪽이 기록</h3>
+<video class="bigvid" controls preload="none" playsinline poster="analysis/I4_itoigawa_report.jpg">
+<source src="analysis/itoigawa_report.mp4" type="video/mp4">
+</video>
+<p class="m">이토이가와 2016.12.22 · 599동 · 모델이 받는 입력은 <b>발화점 한 곳뿐</b>입니다.
+빨간 선은 소방청이 기록한 소실 구역이고, 오른쪽 아래 시계는 기록된 착화 시각 27개와
+모델이 말한 시각을 1:1 선 위에 올린 것입니다. 점선은 ×2 / ÷2.</p>
+
+<div class="box warn">
+<p><b>정정 ① — "전부 탄다" 기준은 제가 잘못 세운 기준이었습니다.</b></p>
+<p>30일에 저는 "전부 탄다고 찍는 바보 모델"을 기준으로 삼고, 23개 동네 중 그걸 이긴 곳이
+1곳뿐이라고 보고했습니다. 그런데 그 바보 모델은 <b>599동을 태운다고 찍습니다</b>. 실제 소실은
+213동입니다. 개수가 다른 예측끼리 비교한 것이라 애초에 공정한 시합이 아니었습니다.</p>
+<p>CSI는 많이 태울수록 올라갑니다. 그래서 <b>기준 모델도 모델과 똑같은 개수를 태워야</b>
+"어디가 타는가"만 비교됩니다. 두 가지를 세웠습니다 — <b>원형(띠)</b>: 발화점(또는 상류 경계)에서
+가까운 순으로 같은 개수. <b>무작위</b>: 가연 건물 중 같은 개수를 무작위로, 2,000번.</p>
+</div>
+
+<h3>이토이가와 — 공정한 기준으로 겨루면 크게 이깁니다</h3>
+<img src="analysis/I5_itoigawa_ledger.jpg" alt="이토이가와 — 모델, 같은 개수 원형 귀무모델, 기록">
+<table>
+<tr><th></th><th>CSI</th><th>적중</th><th>놓침</th><th>과예측</th></tr>
+<tr><td><b>모델 (318동)</b></td><td><b>0.379</b></td><td>146</td><td>67</td><td>172</td></tr>
+<tr><td>원형 귀무모델 (같은 318동)</td><td>0.261</td><td>110</td><td>103</td><td>208</td></tr>
+<tr><td>무작위 귀무모델 (같은 318동)</td><td>0.251 ± 0.016</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>전부 탄다 (599동)</td><td>0.356</td><td>213</td><td>0</td><td>386</td></tr>
+</table>
+<p><b>+0.118 / +0.128 — 표준편차의 8배이고, 무작위 2,000번 중 최고값(0.314)보다도 높습니다.</b>
+모델이 "발화점 근처가 탄다"를 흉내 내는 게 아니라, <b>어느 건물이 타는지를 집어내고 있고
+기록이 거기에 동의</b>합니다. 30일에 "+0.024로 간신히"라고 보고했던 것이 뒤집힙니다.</p>
+<p>그리고 시계는 귀무모델이 <b>아예 대답할 수 없는 질문</b>입니다. 27개 기록 시각 중 19개를
+맞췄고, 배수 중앙값 0.97, 2배 이내 79 %입니다.</p>
+
+<h3>스물여덟 개 동네 — 여기서는 사실상 못 이깁니다</h3>
+<img src="analysis/N1_null_scope.jpg" alt="모델 CSI와 같은 개수 귀무모델 CSI, 소실률에 따른 마진">
+<table>
+<tr><th></th><th>결과</th></tr>
+<tr><td>띠 귀무모델을 이긴 동네</td><td><b>23곳 중 14곳</b>, 중앙값 <b>+0.007</b></td></tr>
+<tr><td>무작위를 2σ 넘게 이긴 동네</td><td>23곳 중 11곳, 중앙값 +0.009</td></tr>
+<tr><td>(불공정한) 전부 탄다를 이긴 동네</td><td>23곳 중 1곳</td></tr>
+</table>
+<p>14/23은 동전 던지기이고 +0.007은 아무것도 아닙니다. 파라다이스는 모델 0.801,
+귀무모델 <b>0.801</b> — 소수점까지 같습니다. 의미 있는 마진이 나온 곳은 셋뿐입니다:
+Los Angeles #10 <b>+0.203</b>, Los Angeles #5 <b>+0.157</b>, Palisades #6 <b>+0.118</b>.</p>
+
+<div class="box ok">
+<p><b>그런데 왜 그런지가 오히려 쓸모 있습니다.</b> 위 그림 (b)를 보시면, 마진은 소실률이
+0 근처거나 1 근처일 때 0이고 <b>가운데에서만 올라갑니다</b>. 당연합니다 — 동네의 88 %가 탔으면
+같은 개수를 아무렇게나 골라도 0.8이 나오니, <b>판별할 여지 자체가 없습니다</b>.</p>
+<p>즉 <b>모델은 "결말이 이미 정해지지 않은 사건"에서만 검증될 수 있습니다.</b> 산불이 동네를
+통째로 가져간 미국 사례들은 모델이 아무리 좋아도 그걸 보여줄 수 없는 데이터입니다.
+밀집 목조 시가지에서 36 %만 타고 멈춘 이토이가와가 바로 그 판별 구간에 있습니다.
+이건 모델의 한계가 아니라 <b>증거의 성질</b>이고, 논문에 검증 범위 조건으로 적을 내용입니다.</p>
+</div>
+
+<h3>논문에 반영할 것</h3>
+<ol>
+<li><b>앞으로 CSI는 반드시 같은 개수 귀무모델과 함께 보고합니다.</b> 맨 CSI는 의미가 거의 없는데
+제가 계속 그렇게 적었습니다. Los Angeles #1의 0.99는 295동 중 293동이 탄 동네이고,
+그 귀무모델은 0.986입니다.</li>
+<li><b>스물여덟 개 동네 영상은 검증이 아니라 적용 범위 시연입니다.</b> 실제 건물 외곽선 위에서
+도시 규모로 돌아간다는 것은 보여주지만, 맞힌다는 것은 보여주지 못합니다.</li>
+<li><b>검증은 이토이가와가 혼자 집니다</b> — 그리고 귀무모델이 건드릴 수 없는 두 다리로 집니다.
+소실 구역의 모양(공정 기준 대비 +0.118)과 분 단위 착화 시각 27개(배수 0.97, 2배 이내 79 %).</li>
+</ol>
+<p class="m">스크립트 <code>cases/null_cases.py</code> → <code>null_cases.json</code>,
+<code>cases/fig_null_scope.py</code>, <code>ito/fig_ito_ledger.py</code>,
+<code>ito/ito_report.py</code>. 기록은 RESULTS.md Result 10, PROTOCOL.md v25.</p>
+</section>
 
 <section id="s00">
 <h2>00. 밤새 한 일 — 스물여덟 개 동네, 그리고 이 방법이 못 하는 일이 무엇인지<span class="tag new">오늘</span></h2>
@@ -180,7 +259,10 @@ Palisades 중심·Glass #57처럼 붙어 있는 데는 전부 빨강입니다.</
 <figure><img src="analysis/C3_cases_map.jpg" alt="28개 동네 천장">
 <figcaption>참고로, 비화 거리를 동네마다 <b>뒤에서 맞춰주면</b> 탄 모양 자체는 잘 잡습니다
 (Palisades 중심 0.99, Greenville 0.92, Paradise 0.80). 이건 예측이 아니라
-<b>그 동네가 탈 수 있는 한계</b>를 그린 그림입니다.</figcaption></figure>
+<b>그 동네가 탈 수 있는 한계</b>를 그린 그림입니다.
+<br><b>※ 12-31 정정:</b> 이 숫자들은 맨 CSI라서 의미가 거의 없습니다. 같은 개수를 태우는
+귀무모델과 겨루면 Palisades 중심 0.99 vs <b>0.986</b>, Paradise 0.801 vs <b>0.801</b>로
+사실상 차이가 없습니다 — <a href="#s000">000절</a> 참조.</figcaption></figure>
 
 <h3>⑦ 이토이가와 — 그리고 제가 어젯밤에 고친 두 가지</h3>
 <p>접촉은 浜田식 그대로 두고, 延焼限界距離를 넘어가는 링크는 <b>불씨 밀도가 거리에 따라 옅어진다</b>고
