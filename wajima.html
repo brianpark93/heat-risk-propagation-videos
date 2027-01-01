@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>輪島 2024 — 법칙을 세 조각으로 쪼개서 따로 검증하기</title>
+<style>
+:root{--bg:#fff;--ink:#1a1a1a;--mut:#5b6470;--line:#dfe3e8;--acc:#1b3a6b;--warn:#b3261e;--ok:#1b7a5a;--card:#f7f8fa}
+@media(prefers-color-scheme:dark){:root{--bg:#14171b;--ink:#eceff2;--mut:#a4adb8;--line:#30363d;--acc:#8fb4ee;--warn:#ff8a80;--ok:#6ad3a8;--card:#1b1f24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all}
+main{max-width:1060px;margin:auto;padding:32px 16px 90px}
+h1{font-size:1.75rem;line-height:1.3;margin:0 0 6px}
+h2{font-size:1.3rem;margin:0 0 10px;line-height:1.35}
+h3{font-size:1.02rem;margin:22px 0 6px;color:var(--acc)}
+p{margin:0 0 14px;max-width:50em}
+.m{color:var(--mut)}
+.lead{font-size:1.05rem}
+section{padding:40px 0 0;scroll-margin-top:12px;border-top:1px solid var(--line);margin-top:34px}
+section:first-of-type{border-top:none}
+img{width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:6px;margin:6px 0 10px}
+a{color:var(--acc)}
+nav ol{margin:14px 0 0;padding-left:1.4em;columns:2 320px;line-height:1.9}
+.box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:14px 18px;margin:16px 0}
+.box.warn{border-left-color:var(--warn)}
+.box.ok{border-left-color:var(--ok)}
+.box p:last-child{margin-bottom:0}
+.box b{color:var(--acc)}
+.box.warn b{color:var(--warn)}
+.box.ok b{color:var(--ok)}
+table{border-collapse:collapse;width:100%;max-width:46em;font-size:.94rem;margin:10px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}
+th{color:var(--mut);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;font-size:.88rem;color:var(--mut)}
+.tag{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-left:6px;vertical-align:middle}
+.tag.new{border-color:var(--ok);color:var(--ok)}
+.tag.q{border-color:var(--warn);color:var(--warn)}
+video.bigvid{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:#fff;margin:18px 0 6px}
+</style></head><body><main>
+</head><body><main>
+
+<p class="m"><a href="./">← 영상 모음</a> · <a href="analysis.html">이전 분석(정저우·이토이가와)</a></p>
+<h1>輪島 2024 — 법칙을 세 조각으로 쪼개서 따로 검증하기</h1>
+<p class="m">2027년 1월 1일 · 3년 전 오늘 난 불입니다. 이 페이지가 현재 분석의 본선이고, <a href="analysis.html">이전 분석</a>은 거기까지 온 경과입니다.</p>
+
+<div class="box">
+<p><b>한 줄 요약.</b> 법칙을 <b>G(어디가 이어지나) · Σ(여럿이 겹치면) · K(얼마나 빨리)</b> 셋으로 쪼개면
+셋의 검증 상태가 서로 다르다는 것을 <b>측정할 수 있습니다</b>. 輪島에서 G는 맞고, Σ는 범위를 전혀 안 건드리고,
+K는 수준이 1.10배로 거의 맞습니다. 그동안 "浜田 식이 3.5배 빠르다"고 적어둔 것은
+식의 잘못이 아니라 <b>선량을 쌓는 방식</b>의 잘못이었습니다.</p>
+</div>
+
+<nav><b class="m">차례</b><ol>
+<li><a href="#s1">사건 — 왜 이 불인가</a></li>
+<li><a href="#s2">법칙과 세 조각</a></li>
+<li><a href="#s3">G — 어디가 이어지나 <span class="tag ok">검증됨</span></a></li>
+<li><a href="#s4">기록된 화재전선 세 개를 건져냈습니다</a></li>
+<li><a href="#s5">과속 3.6배의 예산 <span class="tag new">핵심</span></a></li>
+<li><a href="#s6">Σ는 연소범위를 건드리지 않는다</a></li>
+<li><a href="#s7">payoff — 어디를 언제부터 언제까지 붙들어야 했나 <span class="tag new">핵심</span></a></li>
+<li><a href="#s8">이토이가와와 나란히 — 예산이 뒤집힌다</a></li>
+<li><a href="#s9">아직 안 된 것</a></li>
+</ol></nav>
+
+<section id="s1">
+<h2>1. 사건 — 왜 이 불인가</h2>
+<p>2024년 1월 1일 16:10 노토반도 지진. 그날 저녁 17:23, 石川県 輪島市 <b>朝市通り</b>에서 불이 났습니다.
+수도관이 끊겨 소화전이 거의 안 나왔고, 건물이 무너져 길이 막혔습니다.
+<b>331동 51,773 m²</b>가 탔고 다음날 새벽에야 꺼졌습니다.</p>
+<p>이 불을 고른 이유는 사건의 크기가 아닙니다. <b>소방청(消防庁)이 69쪽짜리 조사보고서를 냈는데,
+거기에 "불이 멈춘 선"의 길이가 원인별로 m 단위로 적혀 있습니다.</b></p>
+<table>
+<tr><th>불이 멈춘 원인</th><th class="n">길이</th><th class="n">비율</th></tr>
+<tr><td>빈터 (하천·해안)</td><td class="n">505.8 m</td><td class="n">40.2 %</td></tr>
+<tr><td>빈터 (주차장 등)</td><td class="n">257.4 m</td><td class="n">20.4 %</td></tr>
+<tr><td>도로 (붕괴 없음)</td><td class="n">340.0 m</td><td class="n">27.0 %</td></tr>
+<tr><td>도로 (붕괴 있음)</td><td class="n">63.1 m</td><td class="n">5.0 %</td></tr>
+<tr><td>건물 사이가 좁음</td><td class="n">49.4 m</td><td class="n">3.9 %</td></tr>
+<tr><td><b>내화·방화 구조</b></td><td class="n">43.1 m</td><td class="n"><b>3.4 %</b></td></tr>
+<tr><td>합계</td><td class="n">1,258.8 m</td><td class="n">100 %</td></tr>
+</table>
+<p>앞의 다섯 줄은 전부 <b>거리</b>이고 마지막 한 줄만 <b>구조</b>입니다. 즉 현장 조사가
+"이 불은 96.6%가 거리 때문에 멈췄다"고 적어 둔 셈입니다. 검증할 과녁이 숫자로 있는 화재는 흔치 않습니다.</p>
+<p>거기에 더해 여섯 군데 멈춘 지점의 <b>실측 이격거리</b>(1 m, 1.5 m, 5 m, 5 m, 7 m, 7.5/9 m),
+<b>방수 위치와 순서</b>, 그리고 연소동태도에 <b>시각이 적힌 화재전선</b>이 있습니다.</p>
+</section>
+
+<section id="s2">
+<h2>2. 법칙과 세 조각</h2>
+<p>쓰는 식은 이겁니다.</p>
+<div class="box"><p style="text-align:center;font-size:1.15rem"><b>du<sub>i</sub>/dt = Σ<sub>j</sub> G<sub>ij</sub> K<sub>ij</sub> max(0, u<sub>j</sub> − u<sub>i</sub>)</b></p></div>
+<p>열전도 식과 같은 꼴입니다. 건물 i 의 "위험도" u 가 올라가는 속도는,
+이어진 이웃 j 들이 자기보다 얼마나 뜨거운지를 <b>전부 더한</b> 값에 비례합니다. 이게 <b>미분형</b>입니다.</p>
+<p>중요한 건 이 식이 <b>세 부분으로 깔끔하게 쪼개진다</b>는 점입니다.</p>
+<table>
+<tr><th>조각</th><th>무엇인가</th><th>무엇으로 검증하나</th></tr>
+<tr><td><b>G</b></td><td>어느 건물과 어느 건물이 이어져 있나 (0 아니면 1)</td><td>연소<b>범위</b></td></tr>
+<tr><td><b>Σ</b></td><td>여러 이웃이 동시에 태울 때 어떻게 겹치나</td><td>시간의 <b>모양</b></td></tr>
+<tr><td><b>K</b></td><td>이어진 한 쌍이 얼마나 빨리 옮기나</td><td>절대 <b>시간척도</b></td></tr>
+</table>
+<p>G 는 국토교통성 연소네트워크 규칙을 그대로 씁니다 — 내화 0 m, 준내화 3 m, 방화 6 m, 나무 12 m.
+두 건물의 한계값 평균보다 빈틈이 좁으면 잇습니다. K 는 浜田式(1951)을 그대로 씁니다.
+<b>둘 다 맞춘 모수가 하나도 없습니다.</b></p>
+</section>
+
+<section id="s3">
+<h2>3. G — 어디가 이어지나 <span class="tag ok">검증됨</span></h2>
+<img src="analysis/wajima/W11_final.jpg" alt="관측 / 소화활동 없음 / 기록된 소화활동 반영">
+<p>왼쪽이 실제 탄 범위, 가운데가 소화활동을 전혀 안 넣은 모형, 오른쪽이 보고서가 이름을 댄
+네 군데 방수 구간을 닫은 모형입니다.</p>
+<table>
+<tr><th>설정</th><th class="n">탄 동수</th><th class="n">CSI</th><th class="n">원형 귀무</th><th class="n">무작위 귀무</th><th class="n">차이</th></tr>
+<tr><td>소화활동 없음</td><td class="n">616</td><td class="n">0.489</td><td class="n">—</td><td class="n">—</td><td class="n">−0.048</td></tr>
+<tr><td><b>기록된 방수 반영</b></td><td class="n">335</td><td class="n"><b>0.988</b></td><td class="n">0.628</td><td class="n">0.347</td><td class="n"><b>+0.360</b></td></tr>
+</table>
+<p>귀무모델은 <b>모형이 태운 것과 똑같은 개수</b>를 발화점 주변에서 고른 것입니다.
+개수를 맞추지 않으면 "다 태우면 이긴다"가 되어버리니까요. 관측 331동, 모형 335동, 차이 네 동입니다.</p>
+<div class="box ok">
+<p><b>공식 조사와 같은 분류로 맞습니다.</b> 보고서가 離隔距離 96.6% / 내화성능 3.4% 라고 적었는데,
+우리 규칙이 끊는 접점을 같은 기준으로 세면 <b>96.2% / 3.8%</b> 입니다.
+그리고 보고서가 「消火活動이 焼け止まり線의 43%에 기여」라고 했는데,
+소화활동 없는 우리 모형이 스스로 못 닫는 경계 접점이 <b>44.8%</b> 입니다. 두 수가 같은 것을 가리킵니다.</p>
+</div>
+<img src="analysis/wajima/W9_standoff.jpg" alt="소실경계를 마주한 미소실 건물의 이격거리">
+<p>현장 실측과도 맞습니다. 보고서가 1 m 라고 적은 河原田川 쪽은 우리 지도에서 0.67 m,
+1.5 m 라고 적은 남동 남단은 2.10 m, 5 m 라고 적은 馬出小路는 5.49 m 입니다.
+불이 <b>멈춘</b> 곳들은 0.67~10.4 m 에 흩어져 있고, 규칙의 한계값 6.0~9.0 m 가 그 안에 들어갑니다.</p>
+</section>
+
+<section id="s4">
+<h2>4. 기록된 화재전선 세 개를 건져냈습니다</h2>
+<p>보고서 연소동태도에 시각이 적힌 전선이 다섯 개 그려져 있습니다. 전에 저는
+"셋은 범례선에 오염돼서 못 쓴다"고 적었는데, <b>그 진단 자체가 제 추출 오류였습니다.</b>
+범례 상자를 덜 가렸고, 빨간 채널이 지도에 흩뿌려진 延焼方向 화살표를 같이 잡고 있었습니다.</p>
+<img src="analysis/wajima/W13_fronts2.jpg" alt="범례와 화살표를 제거한 전선 재추출">
+<p>범례를 제대로 가리고 <b>모양 필터</b>(가늘고 긴 것만 남김 — 그린 전선은 가늘고, 화살표는 굵고 짧습니다)를
+넣으니 셋이 깨끗하게 살아났습니다. 나머지 둘은 진짜로 못 씁니다:
+49분 전선이 발화점에서 257 m 면 315 m/h 인데, 기록된 연소속도 상한이 40 m/h 입니다. 불가능합니다.</p>
+<img src="analysis/wajima/W14_fronts.jpg" alt="기록된 세 전선과 모형">
+<div class="box ok">
+<p><b>이게 이번에 새로 얻은 1차 사실입니다.</b> 살아난 세 전선은 82 / 120 / 166분에
+33 / 64 / 103 m 에 있고, 이 세 점이 <b>R² = 0.9999</b> 로 직선에 올라갑니다.
+즉 실제 화재는 <b>잠복 42분 뒤 등속 50 m/h</b> 였습니다.
+보고서가 요약값으로 적은 21 / 35 / 40 m/h 는 잠복기를 포함한 <i>평균</i>이었던 겁니다.</p>
+<p>"등속이었다"는 것은 검증 대상으로서 세 숫자보다 훨씬 강합니다. 가속/감속이라는 <b>모양</b>을
+직접 시험할 수 있게 되니까요.</p>
+</div>
+<p>모형과의 상관은 <b>0.975~0.988</b> 입니다. 전에 0.32 라고 적었던 건 오염된 전선이 만든 값이었습니다.</p>
+</section>
+
+<section id="s5">
+<h2>5. 과속 3.6배의 예산 <span class="tag new">핵심</span></h2>
+<p>전선 세 개에 시간척도를 맞춰 보면 모형이 기록보다 3.5배 빠릅니다.
+그동안 저는 이걸 "浜田 식이 너무 빠르다"로 읽었습니다. <b>틀렸습니다.</b></p>
+<p>같은 식을 같은 망에서 <b>한 쌍씩 정확하게</b> 풀면 (Dijkstra로 최단시간 경로를 직접 구하면)
+κ = 1.4, 잠복 28분이 나옵니다. 반경속도로도 정확해가 55 m/h 인데 기록이 50 m/h 입니다. <b>10% 차이</b>.</p>
+<img src="analysis/wajima/W15_budget.jpg" alt="과속 3.6배의 예산 분해">
+<p>나머지 2.6배는 전부 <b>선량을 쌓는 방식</b>에서 나오고, 예산이 깔끔하게 닫힙니다.</p>
+<table>
+<tr><th>단계</th><th class="n">κ</th><th class="n">단계별</th><th>무엇이 더해졌나</th></tr>
+<tr><td>기록</td><td class="n">1.00</td><td class="n">—</td><td>—</td></tr>
+<tr><td><b>浜田 정확해</b></td><td class="n"><b>1.38</b></td><td class="n">×1.38</td><td>K 의 잔여 오차 + 망 기하</td></tr>
+<tr><td>+ 선량 저금</td><td class="n">2.15</td><td class="n"><b>×1.56</b></td><td>앞선 약한 이웃에게 받아둔 선량이 영원히 남음</td></tr>
+<tr><td>+ 浜田 成長率</td><td class="n">2.57</td><td class="n">×1.20</td><td>연소경과에 따라 복사가 1.6배까지 커짐</td></tr>
+<tr><td>+ 이웃 합산</td><td class="n"><b>3.55</b></td><td class="n">×1.38</td><td>여러 이웃의 선량을 더함 (Σ)</td></tr>
+</table>
+<p>1.38 × 1.56 × 1.20 × 1.38 = 3.57. 측정값 3.55 와 맞습니다.</p>
+<div class="box">
+<p><b>제일 큰 항이 "이웃 합산"이 아니라 "저금"이라는 게 뜻밖이었습니다.</b>
+소실동의 <b>74%</b>가, 자기에게 가장 빠른 단일 이웃 하나만으로 계산한 시각보다 중앙값 1.8분 먼저 붙습니다.
+τ 중앙값 13.9분의 13% 에 해당합니다.</p>
+<p>그리고 <b>浜田 成長率은 이중계산입니다.</b> 덩어리 모형에서 "불이 커지면 빨라진다"를
+표현하려고 만든 건데, 건물 하나하나가 노드인 망에서는 그게 이미 "타는 이웃이 늘어나는 것"으로
+들어가 있거든요. 끄면 꼬리(전소 시각)가 342 → 400분으로 좋아집니다. 기록은 441분입니다.</p>
+</div>
+<h3>아니었던 것들 — 버린 가설도 적어 둡니다</h3>
+<table>
+<tr><th>가설</th><th>시험</th><th>결과</th></tr>
+<tr><td>τ 의 <b>이질성</b>이 지름길을 만든다</td><td>τ 를 전부 중앙값으로</td><td>κ 3.43 → <b>3.68</b>. 오히려 나빠짐</td></tr>
+<tr><td><b>뉴턴 냉각</b> 항이 빠졌다</td><td>L 을 0 → 0.040/분</td><td>κ 3.55 → 3.02, 꼬리는 342 → 325 로 <b>악화</b></td></tr>
+<tr><td>건물 <b>연소지속시간</b></td><td>6 ~ 45분</td><td>12분 이하는 자기소화, 15분 이상은 무효과</td></tr>
+<tr><td><b>플래시오버 지연</b> δ</td><td>0 ~ 25분</td><td>꼬리는 고쳐지나(δ=18 에서 441분 정확) κ 는 1.28 에 머묾</td></tr>
+</table>
+</section>
+
+<section id="s6">
+<h2>6. Σ는 연소범위를 건드리지 않는다</h2>
+<p>이번에 돌린 변형이 <b>형식 7가지 × 成長率 2 × 지연 3 × 손실 8 × τ처리 3</b> 입니다.
+그 전부에서 자유전파 결과가 <b>탄동 616, hit 311, miss 20, fa 305, CSI 0.489</b> 로 똑같았습니다.
+한 자리도 안 움직였습니다.</p>
+<div class="box ok">
+<p><b>연소범위는 G 가 혼자 정합니다.</b> Σ 와 K 는 <i>시간</i>에만 들어갑니다.
+2절의 분해가 주장이 아니라 <b>측정된 사실</b>이라는 뜻입니다.</p>
+</div>
+<p>그래서 "합이 맞나 최대가 맞나"는 범위로는 답이 안 나옵니다. 시간으로만 갈립니다.
+그리고 시간으로 봐도 전선 세 개는 둘을 못 가릅니다 (상관 0.975~0.988 대 0.976~0.985).
+유일하게 갈리는 데가 <b>꼬리</b>입니다 — 합은 전소를 343분으로, 최대는 390분으로 예측하고 기록은 441분입니다.</p>
+<p>그래서 <b>벽면 단위 점화</b>를 새로 넣었습니다. 복사 선속은 더해지지만 점화는 가장 뜨거운 벽이 결정하니,
+<code>rate = max<sub>벽면</sub> Σ<sub>그 벽면 이웃</sub></code> 로 씁니다. 벽면 수 n=1 이면 합(미분형),
+n→∞ 면 최대(東京消防庁式·소방청 시뮬레이션이 쓰는 형식)라서 <b>하나의 가족이 두 형식을 잇습니다</b>.
+꼬리는 n=8 에서 444분으로 기록 441분에 거의 정확히 맞는데, 대신 전선 오차가 16 → 24분으로 나빠집니다.
+<b>한 설정이 둘 다 잡지는 못합니다.</b></p>
+</section>
+
+<section id="s7">
+<h2>7. payoff — 어디를 언제부터 언제까지 붙들어야 했나 <span class="tag new">핵심</span></h2>
+<p>규칙이 스스로 닫지 못하는 경계 접점이 86개 있습니다. 보고서가 「소화활동이 기여」라고 적은 바로 그 구간들입니다.
+정확해가 생겼으니 이제 <b>맞춘 모수 없이</b> 각 접점이 몇 분에 열리는지 계산할 수 있습니다.</p>
+<img src="analysis/wajima/W16_hold.jpg" alt="86개 경계 접점의 개방시각과 구간별 시간창">
+<table>
+<tr><th>구간</th><th class="n">접점</th><th class="n">첫 열림</th><th class="n">끝 열림</th><th class="n">붙들 시간창</th></tr>
+<tr><td>남서 (河原田川변)</td><td class="n">27</td><td class="n">100분</td><td class="n">208분</td><td class="n"><b>100–233분</b></td></tr>
+<tr><td>남 (善龍寺앞·남단)</td><td class="n">10</td><td class="n">237분</td><td class="n">284분</td><td class="n"><b>237–309분</b></td></tr>
+<tr><td>남동 (伊右ヱ門小路)</td><td class="n">11</td><td class="n">293분</td><td class="n">312분</td><td class="n"><b>293–337분</b></td></tr>
+<tr><td>동 (馬出小路)</td><td class="n">23</td><td class="n">310분</td><td class="n">414분</td><td class="n"><b>310–439분</b></td></tr>
+<tr><td>북 (北端)</td><td class="n">15</td><td class="n">312분</td><td class="n">368분</td><td class="n"><b>312–393분</b></td></tr>
+</table>
+<div class="box ok">
+<p><b>예측한 순서가 기록된 방수 순서와 맞습니다.</b></p>
+<p>예측 개방 : 남서(100) → 남(237) → 남동(293) → 동(310) → 북(312)<br>
+기록 방수 : 남서 → 남 → 남동 → 북 → 동</p>
+<p>앞의 셋이 정확히 같고, 마지막 둘은 예측상 <b>2분 차이</b>라 어느 쪽이 먼저인지 가릴 분해능이 애초에 없습니다.
+그리고 北端은 보고서가 「거의 방수하지 않았다」고 적은 구간인데, 우리 규칙이 스스로 닫아서(누출 4동)
+<b>열리기는 열리지만 물이 필요 없었던 구간</b>으로 일관되게 나옵니다.</p>
+</div>
+<p>최대 동시 위협은 <b>420분경 18개 접점</b>입니다. 이게 배치 인원을 정하는 수입니다.</p>
+<h3>이게 왜 새로운가</h3>
+<p>86개 접점의 <b>목록</b>은 건물 배치도와 이격거리만으로도 나옵니다. 정적 분석으로 얻을 수 있어요.
+나오지 않는 것은 <b>순서와 시각</b>입니다.</p>
+<table>
+<tr><th>얻는 것</th><th>정적 이격분석</th><th>경로/침투 모형</th><th>미분형</th></tr>
+<tr><td>어디가 끊기나</td><td>○</td><td>○</td><td>○</td></tr>
+<tr><td>어느 경로로 오나</td><td>×</td><td>○</td><td>○</td></tr>
+<tr><td><b>접점별 개방시각</b></td><td>×</td><td>부분</td><td><b>○</b></td></tr>
+<tr><td><b>구간별 붙들 시간창</b></td><td>×</td><td>×</td><td><b>○</b></td></tr>
+<tr><td>동시 위협 수</td><td>×</td><td>×</td><td><b>○</b></td></tr>
+</table>
+<p>보고서가 적은 「消火活動이 焼け止まり線의 43%, 約 540 m 에 기여」는 <i>어디</i>를 말해 주지만
+<i>언제</i>를 말해 주지 않습니다. 위 표가 그 "언제"입니다.</p>
+</section>
+
+<section id="s8">
+<h2>8. 이토이가와와 나란히 — 예산이 뒤집힌다</h2>
+<p>같은 예산을 <a href="analysis.html#s0">이토이가와 2016</a>에 적용하면 <b>정반대로</b> 나옵니다.</p>
+<table>
+<tr><th></th><th>輪島 2024</th><th>이토이가와 2016</th></tr>
+<tr><td>실측 풍속</td><td>0.0–0.6 m/s</td><td><b>13.9 m/s</b></td></tr>
+<tr><td>기록 연소속도</td><td>50 m/h</td><td>70–120 m/h</td></tr>
+<tr><td>주 전파 기구</td><td>접촉</td><td><b>비화</b></td></tr>
+<tr><td><b>정확해 / 기록</b></td><td class="n"><b>1.10배</b></td><td class="n"><b>2.04–3.49배</b></td></tr>
+<tr><td>적분 방식이 더하는 덤</td><td class="n">×2.25</td><td class="n">×1.32</td></tr>
+</table>
+<p>모순이 아닙니다. <b>두 오차가 서로 다른 데 삽니다.</b> 輪島는 약풍·접촉이라 K 가 거의 맞고
+적분 방식이 틀리고, 이토이가와는 강풍·비화라 <b>K 의 풍속항</b>이 1.8~3.1배 과합니다.</p>
+<p>그 1.8~3.1 이라는 수가 중요합니다. 기록이 말하는 풍속 증폭은 (70~120)/50 = 1.4~2.4배인데
+浜田 정확해가 주는 증폭은 244/55 = 4.4배입니다. 비가 1.8~3.1. 그리고 이 값은
+東京消防庁式과 직접 비교해서 따로 얻은 「浜田 풍속의존이 2.04배 가파르다」와 <b>완전히 다른 경로로 같은 값</b>입니다.</p>
+<div class="box ok">
+<p>그동안 시간척도 κ 가 두 도시 사이에 전이되지 않던(3.5 대 16) 이유가 이것이었습니다.
+<b>같은 고장의 크기 차이가 아니라 아예 다른 고장이었습니다.</b>
+κ 는 보정이 아니라 <b>진단</b>입니다 — 그 값이 어디서 왔는지 쪼개 봐야 뜻이 있습니다.</p>
+</div>
+<div class="box warn">
+<p><b>정직하게 적어 둘 비대칭.</b> 輪島의 정확해는 <b>공개된 규칙만</b> 씁니다 — 浜田 1951 의 τ 와
+국토교통성 이격한계. 맞춘 모수 0개. 그래서 "1.10배"가 깨끗한 수입니다.
+반면 이토이가와 비화망의 최대거리·감쇠·각도는 <b>제가 세운 것</b>이라,
+"2.0~3.5배"는 浜田의 수가 아니라 <b>浜田 + 제 비화모형</b>의 수입니다.
+그러니 <b>강풍·비화 사례에서 K 를 검증했다고 말하면 안 됩니다.</b></p>
+</div>
+</section>
+
+<section id="s9">
+<h2>9. 아직 안 된 것</h2>
+<ul>
+<li><b>Σ 가 아직 안 갈립니다.</b> 범위로는 원리적으로 불가능하고(6절), 시간으로도 전선 세 개로는 부족합니다.
+갈리는 데는 꼬리 하나뿐인데 거기엔 "건물 연소지속 25분"이라는 가정이 끼어 있습니다.
+<b>약풍 시가지 화재의 시간 기록이 더 필요합니다.</b></li>
+<li><b>K 의 풍속항을 고칠 수는 있지만 안 고칩니다.</b> 東京消防庁式은 풍속에 선형(0.048v + 0.822)이고
+浜田는 2차식이라 2.04배 가파릅니다. 다만 사례 둘로 2모수를 맞추면 반증이 불가능해집니다.
+<b>진단까지만 하고 맞추지 않습니다.</b></li>
+<li><b>1.4배와 28분은 같은 화재에서 얻었습니다.</b> 다른 화재에 그대로 못 씁니다 (8절).</li>
+<li>7절의 시간창은 "소방이 없었다면 언제 열렸을까"입니다. 실제로 붙들어서 늦춰진 효과는 안 들어 있습니다.
+운용적으로는 그게 맞는 질문이긴 합니다.</li>
+</ul>
+</section>
+
+<footer>
+<p>자료 출처 — 소방청(消防庁) 輪島市 大規模火災 조사보고서(2024), 국토지리원 벡터타일,
+浜田稔(1951) 연소속도식, 국토교통성 연소네트워크 규칙. 내부 기록은
+<code>analysis/rebuild/RESULTS.md</code> (Result 16–25) 에 있습니다.</p>
+<p>이 페이지는 검토용입니다. 검색엔진에는 올리지 않습니다.</p>
+</footer>
+</main></body></html>
